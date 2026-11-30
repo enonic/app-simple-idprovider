@@ -64,12 +64,12 @@ exports.getRecaptcha = getRecaptcha;
 
 function getSiteKey() {
     const forgotPassword = authLib.getIdProviderConfig().forgotPassword;
-    return forgotPassword.reCaptcha && forgotPassword.reCaptcha.siteKey;
+    return forgotPassword && forgotPassword.reCaptcha && forgotPassword.reCaptcha.siteKey;
 };
 exports.getSiteKey = getSiteKey;
 
 function getSecretKey() {
     const forgotPassword = authLib.getIdProviderConfig().forgotPassword;
-    return forgotPassword.reCaptcha && forgotPassword.reCaptcha.secretKey;
+    return forgotPassword && forgotPassword.reCaptcha && forgotPassword.reCaptcha.secretKey;
 };
 exports.getSecretKey = getSecretKey;

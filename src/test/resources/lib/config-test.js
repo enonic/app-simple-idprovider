@@ -69,3 +69,12 @@ exports.testGetForgotPasswordNullWhenItemSetAbsent = function () {
 
     assert.assertTrue(configLib.getForgotPassword() === null);
 };
+
+exports.testGetSiteKeyAndSecretKeyWhenForgotPasswordAbsent = function () {
+    authMock.mockIdProviderConfig({
+        title: "User Login"
+    });
+
+    assert.assertTrue(!configLib.getSiteKey());
+    assert.assertTrue(!configLib.getSecretKey());
+};
