@@ -29,7 +29,7 @@ Configure the ID Provider:
 You need to have set up the mail configuration for "Forgot password" and Two-step email authentication.
 (See [Mail Configuration](https://developer.enonic.com/docs/xp/stable/deployment/config#mail) for more information).
 
-* Email author: The author of the password reset mail
+* Email author: The author of the password reset mail. If empty, the default sender from the XP config is used
 * (Optional) ReCaptcha: Add a reCaptcha field to the forgot password form.
 
 You need to have registered your website on reCaptcha (See [reCaptcha](https://www.google.com/recaptcha/admin) for more information).
