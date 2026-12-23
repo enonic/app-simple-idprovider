@@ -11,8 +11,11 @@ jobs:
       - id: build-and-publish
         uses: enonic/release-tools/build-and-publish@master
         with:
-          repoUser: ${{ secrets.ARTIFACTORY_USERNAME }}
+          repoUser: ci
           repoPassword: ${{ secrets.ARTIFACTORY_PASSWORD }}
+          releaseBranch: |
+            master
+            2.x
 
   release:
     runs-on: ubuntu-latest
@@ -24,4 +27,3 @@ jobs:
       - uses: enonic/release-tools/release@master
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          zenhub-token: ${{ secrets.ZENHUB_TOKEN }}
