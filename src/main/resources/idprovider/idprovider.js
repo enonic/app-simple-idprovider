@@ -33,7 +33,7 @@ function generateRedirectUrl() {
         return portalLib.getSite();
     });
     if (site) {
-        return portalLib.pageUrl({ id: site._id });
+        return portalLib.pageUrl({ id: site._id }) || '/';
     }
     return '/';
 }
@@ -51,7 +51,7 @@ function generateCodeRedirectpage() {
 function isEmailCodeRequired() {
     const idProviderConfig = configLib.getConfig();
 
-    return (idProviderConfig.twoFactorEmail !== undefined);
+    return !!idProviderConfig.twoFactorEmail;
 }
 
 function handleLogin(req, user, password) {
@@ -135,17 +135,10 @@ function handleForgotPassword(req, params) {
         const reCaptchaVerificationResponse = httpClientLib.request({
             url: 'https://www.google.com/recaptcha/api/siteverify',
             method: 'POST',
-            contentType: 'application/x-www-form-urlencoded',
-            multipart: [
-                {
-                    name: 'secret',
-                    value: reCaptcha.secretKey,
-                },
-                {
-                    name: 'response',
-                    value: params.reCaptcha,
-                },
-            ],
+            params: {
+                secret: reCaptcha.secretKey,
+                response: params.reCaptcha,
+            },
         });
 
         const reCaptchaVerification = JSON.parse(

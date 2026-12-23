@@ -35,8 +35,8 @@ function getForgotPassword() {
 exports.getForgotPassword = getForgotPassword;
 
 function getEmail() {
-    const forgotPassword = authLib.getIdProviderConfig().forgotPassword;
-    return forgotPassword && forgotPassword.email;
+    const config = authLib.getIdProviderConfig();
+    return config.email || (config.forgotPassword && config.forgotPassword.email);
 };
 exports.getEmail = getEmail;
 
@@ -53,23 +53,25 @@ function getSite() {
 exports.getSite = getSite;
 
 function getRecaptcha() {
-    const forgotPassword = authLib.getIdProviderConfig().forgotPassword;
-    const reCaptcha = forgotPassword && forgotPassword.reCaptcha
-    if (reCaptcha && reCaptcha.siteKey && reCaptcha.secretKey) {
-        return reCaptcha;
+    const siteKey = getSiteKey();
+    const secretKey = getSecretKey();
+    if (siteKey && secretKey) {
+        return {siteKey: siteKey, secretKey: secretKey};
     }
     return null;
 };
 exports.getRecaptcha = getRecaptcha;
 
 function getSiteKey() {
-    const forgotPassword = authLib.getIdProviderConfig().forgotPassword;
-    return forgotPassword && forgotPassword.reCaptcha && forgotPassword.reCaptcha.siteKey;
+    const config = authLib.getIdProviderConfig();
+    const forgotPassword = config.forgotPassword;
+    return config.reCaptchaSiteKey || (forgotPassword && forgotPassword.reCaptcha && forgotPassword.reCaptcha.siteKey);
 };
 exports.getSiteKey = getSiteKey;
 
 function getSecretKey() {
-    const forgotPassword = authLib.getIdProviderConfig().forgotPassword;
-    return forgotPassword && forgotPassword.reCaptcha && forgotPassword.reCaptcha.secretKey;
+    const config = authLib.getIdProviderConfig();
+    const forgotPassword = config.forgotPassword;
+    return config.reCaptchaSecretKey || (forgotPassword && forgotPassword.reCaptcha && forgotPassword.reCaptcha.secretKey);
 };
 exports.getSecretKey = getSecretKey;

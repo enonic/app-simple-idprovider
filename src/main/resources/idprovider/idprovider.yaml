@@ -57,48 +57,40 @@ form:
     occurrences:
       min: 0
       max: 1
-  - type: "ItemSet"
+  - type: "CheckBox"
     name: "twoFactorEmail"
-    label: "Two-factor email authentication"
+    label: "Enable two-factor email authentication"
     helpText: "When enabled, users get a verification code sent to their email address\
       \ when logging in."
     occurrences:
       min: 0
-      max: 1
-    items:
-      - type: "FieldSet"
-        label: "Enabled"
-  - type: "ItemSet"
+      max: 0
+  - type: "CheckBox"
     name: "forgotPassword"
-    label: "Forgot password"
+    label: "Enable forgot password"
+    helpText: "When enabled, the login page will propose a password reset mechanism."
+    occurrences:
+      min: 0
+      max: 0
+  - type: "TextLine"
+    name: "email"
+    label: "Email author"
+    helpText: "\"From\" address of emails sent to users. If empty, the default sender\
+      \ from the XP config is used."
     occurrences:
       min: 0
       max: 1
-    items:
-      - type: "TextLine"
-        name: "email"
-        label: "Email author"
-        helpText: "\"From\" address of emails sent to users. If empty, the default sender\
-          \ from the XP config is used."
-        occurrences:
-          min: 0
-          max: 1
-      - type: "ItemSet"
-        name: "reCaptcha"
-        label: "ReCaptcha"
-        occurrences:
-          min: 0
-          max: 1
-        items:
-          - type: "TextLine"
-            name: "siteKey"
-            label: "Site Key"
-            occurrences:
-              min: 1
-              max: 1
-          - type: "TextLine"
-            name: "secretKey"
-            label: "Secret Key"
-            occurrences:
-              min: 1
-              max: 1
+  - type: "TextLine"
+    name: "reCaptchaSiteKey"
+    label: "ReCaptcha Site Key"
+    helpText: "Both keys are required to add reCAPTCHA to the forgot password form."
+    occurrences:
+      min: 0
+      max: 1
+  - type: "TextLine"
+    name: "reCaptchaSecretKey"
+    label: "ReCaptcha Secret Key"
+    helpText: "Both keys are required to add reCAPTCHA to the forgot password form."
+    occurrences:
+      min: 0
+      max: 1

@@ -38,6 +38,9 @@ exports.mockIdProviderConfig = function(data) {
         twoFactorEmail: data.twoFactorEmail,
         emailCode: data.emailCode,
         forgotPassword: data.forgotPassword,
+        email: data.email,
+        reCaptchaSiteKey: data.reCaptchaSiteKey,
+        reCaptchaSecretKey: data.reCaptchaSecretKey,
     }
 };
 

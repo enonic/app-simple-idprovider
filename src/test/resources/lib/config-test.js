@@ -30,7 +30,7 @@ exports.testGetSiteFallsBackToForgotPasswordSite = function () {
 exports.testGetSiteFallsBackToTitleWhenTwoFactorEnabledAndForgotPasswordDisabled = function () {
     authMock.mockIdProviderConfig({
         title: "Acme Login",
-        twoFactorEmail: {}
+        twoFactorEmail: true
     });
 
     assert.assertEquals("Acme Login", configLib.getSite());
@@ -77,4 +77,47 @@ exports.testGetSiteKeyAndSecretKeyWhenForgotPasswordAbsent = function () {
 
     assert.assertTrue(!configLib.getSiteKey());
     assert.assertTrue(!configLib.getSecretKey());
+};
+
+exports.testGetEmailAndRecaptchaFromTopLevelFields = function () {
+    authMock.mockIdProviderConfig({
+        title: "User Login",
+        forgotPassword: true,
+        email: "sender@example.com",
+        reCaptchaSiteKey: "site",
+        reCaptchaSecretKey: "secret"
+    });
+
+    assert.assertTrue(!!configLib.getForgotPassword());
+    assert.assertEquals("sender@example.com", configLib.getEmail());
+    assert.assertEquals("site", configLib.getSiteKey());
+    assert.assertEquals("secret", configLib.getRecaptcha().secretKey);
+};
+
+exports.testGetForgotPasswordNullWhenUnchecked = function () {
+    authMock.mockIdProviderConfig({
+        title: "User Login",
+        forgotPassword: false
+    });
+
+    assert.assertTrue(configLib.getForgotPassword() === null);
+    assert.assertTrue(configLib.getRecaptcha() === null);
+};
+
+exports.testGetEmailAndRecaptchaFallBackToLegacyForgotPasswordSet = function () {
+    authMock.mockIdProviderConfig({
+        title: "User Login",
+        forgotPassword: {
+            email: "legacy@example.com",
+            reCaptcha: {
+                siteKey: "legacySite",
+                secretKey: "legacySecret"
+            }
+        }
+    });
+
+    assert.assertTrue(!!configLib.getForgotPassword());
+    assert.assertEquals("legacy@example.com", configLib.getEmail());
+    assert.assertEquals("legacySite", configLib.getRecaptcha().siteKey);
+    assert.assertEquals("legacySecret", configLib.getSecretKey());
 };
